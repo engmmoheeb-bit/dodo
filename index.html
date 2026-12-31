@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahmoud & Hadeer — Our Little World</title>
+<style>
+:root{--pink:#f6a9c4;--deep:#b94d78;--soft:#fff4f7;--ink:#603447;--white:#fff}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(145deg,#fff8fa,#ffeaf1);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.hero{min-height:100vh;display:grid;place-items:center;padding:28px;text-align:center;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#f4b6ca;opacity:.35;font-size:160px;transform:rotate(-18deg)}
+.hero:before{top:5%;left:4%}.hero:after{bottom:3%;right:5%;font-size:120px}
+.intro{position:relative;z-index:1;max-width:560px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:12px Arial,sans-serif;color:var(--deep)}
+h1{font-size:clamp(42px,8vw,76px);font-weight:normal;margin:14px 0 8px}
+.subtitle{font-size:18px;line-height:1.6;margin:0 auto 28px;max-width:430px}
+.envelope-wrap{margin:28px auto 18px;max-width:280px}
+.envelope{width:220px;height:145px;margin:auto;position:relative;background:#f5b3c9;border-radius:8px;box-shadow:0 14px 30px #c76c8b33;display:grid;place-items:center;border:0}
+.envelope:before{content:"";position:absolute;inset:0;background:#f9c7d7;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0;transform-origin:top;transition:transform .6s;z-index:2}
+.envelope:after{content:"";position:absolute;inset:0;background:#ee9fba;clip-path:polygon(0 100%,0 0,50% 55%,100% 0,100% 100%);border-radius:0 0 8px 8px}
+.seal{z-index:3;background:#fff5f8;color:var(--deep);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px #9b4c6b33}
+.envelope.open:before{transform:rotateX(180deg)}
+.open-label{font:13px Arial,sans-serif;letter-spacing:.12em;color:var(--deep);margin-top:14px}
+.primary{border:0;background:var(--deep);color:white;border-radius:30px;padding:13px 25px;box-shadow:0 8px 20px #b94d7833}
+.primary:hover{transform:translateY(-2px)}
+.hidden{display:none!important}
+nav{position:sticky;top:0;background:#fff8f4eF;backdrop-filter:blur(10px);z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
+nav button{border:1px solid #f1c4d2;background:#fff;border-radius:22px;padding:9px 14px;color:var(--deep);font:13px Arial,sans-serif}
+section{max-width:850px;margin:0 auto;padding:70px 22px;text-align:center}
+h2{font-size:clamp(30px,5vw,44px);font-weight:normal;margin:0 0 12px}
+.lead{line-height:1.7;color:#8a5b6e}
+.card{background:#ffffffc9;border:1px solid #f7d5e0;border-radius:22px;padding:25px;margin:20px auto;box-shadow:0 12px 35px #b94d780d;max-width:620px}
+.timeline{display:grid;gap:13px;text-align:left}
+.memory{padding:15px 18px;border-left:3px solid var(--pink);background:#fff8fa;border-radius:0 12px 12px 0}
+.memory strong{display:block;color:var(--deep);margin-bottom:5px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.photo{min-height:150px;border:1px dashed #e6a9bd;border-radius:16px;display:grid;place-items:center;background:#fff8fa;color:#a76b82;padding:15px;font:13px Arial,sans-serif}
+.letter{font-size:18px;line-height:1.9;white-space:pre-line}
+.song-box{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}
+.song-note{font-size:40px}
+footer{text-align:center;padding:35px 15px;color:#a76b82}
+.sparkle{color:#d77b9d}
+@media(max-width:520px){nav{gap:5px}nav button{padding:8px 10px;font-size:12px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header class="hero" id="home">
+  <div class="intro">
+    <div class="eyebrow">A little world made just for you</div>
+    <h1>Mahmoud <span class="sparkle">&</span> Hadeer</h1>
+    <p class="subtitle">Some feelings deserve a place of their own. I made this little corner of the internet just for you.</p>
+    <div class="envelope-wrap">
+      <button class="envelope" id="envelope" aria-label="Open your letter"><span class="seal">♥</span></button>
+      <div class="open-label">TO MY FUTURE WIFE</div>
+    </div>
+    <button class="primary" id="openBtn">Open your surprise 💌</button>
+  </div>
+</header>
+<main id="main" class="hidden">
+<nav>
+  <button onclick="go('story')">Our Story</button>
+  <button onclick="go('memories')">Memories</button>
+  <button onclick="go('letter')">A Letter</button>
+  <button onclick="go('song')">Our Song</button>
+  <button onclick="go('forever')">Forever</button>
+</nav>
+<section id="story">
+  <h2>Our Story ✨</h2>
+  <p class="lead">Every little moment brought us here. Add your favourite dates below.</p>
+  <div class="card timeline">
+    <div class="memory"><strong>Our first meeting</strong><span>Add your date and a few words about this day.</span></div>
+    <div class="memory"><strong>Our first date</strong><span>Add the memory you never want to forget.</span></div>
+    <div class="memory"><strong>A day to remember</strong><span>Add another special moment here.</span></div>
+    <div class="memory"><strong>15 October 2026 — Our engagement 💍</strong><span>The beginning of a beautiful new chapter.</span></div>
+  </div>
+</section>
+<section id="memories">
+  <h2>Our Memories 📸</h2>
+  <p class="lead">A few moments, a million feelings.</p>
+  <div class="card gallery">
+    <div class="photo">Add your first photo</div><div class="photo">Add another favourite</div><div class="photo">A special memory</div>
+  </div>
+</section>
+<section id="letter">
+  <h2>A Letter For You 💌</h2>
+  <div class="card"><p class="letter">My Hadeer,
+
+This little website is only a small way to remind you how special you are to me. I'll add my own words here — the things I want you to keep close to your heart.
+
+With all my love,
+Mahmoud ❤️</p></div>
+</section>
+<section id="song">
+  <h2>Our Special Song 🎵</h2>
+  <p class="lead">A song that will always remind me of you.</p>
+  <div class="card song-box"><span class="song-note">♫</span><div><strong>Our song</strong><p class="lead">Add your song file or a supported music link.</p><audio id="audio" controls class="hidden"></audio><p><button class="primary" onclick="document.getElementById('songFile').click()">Choose song file</button><input id="songFile" type="file" accept="audio/*" class="hidden"></p></div></div>
+</section>
+<section id="forever">
+  <h2>Forever & Always ❤️</h2>
+  <div class="card"><p class="letter">Today, tomorrow, and every chapter still waiting for us — I choose you.</p><p class="sparkle">Mahmoud & Hadeer · 15.10.2026</p></div>
+</section>
+<footer>Made with love, just for Hadeer ♡</footer>
+</main>
+<script>
+const main=document.getElementById('main'), envelope=document.getElementById('envelope');
+function openSite(){envelope.classList.add('open');setTimeout(()=>{main.classList.remove('hidden');document.getElementById('story').scrollIntoView({behavior:'smooth'});},350)}
+document.getElementById('openBtn').addEventListener('click',openSite);
+envelope.addEventListener('click',openSite);
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+document.getElementById('songFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){const a=document.getElementById('audio');a.src=URL.createObjectURL(f);a.classList.remove('hidden');a.play().catch(()=>{});}});
+</script>
+</body>
+</html>
