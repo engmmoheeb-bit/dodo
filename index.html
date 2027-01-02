@@ -1,128 +1,77 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahmoud & Hadeer — Our Little World</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mahmoud & Hadeer ❤️</title>
 <style>
-:root{--pink:#f6a9c4;--deep:#b94d78;--soft:#fff4f7;--ink:#603447;--white:#fff}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(145deg,#fff8fa,#ffeaf1);color:var(--ink);min-height:100vh}
-button{font:inherit;cursor:pointer}
-.hero{min-height:100vh;display:grid;place-items:center;padding:28px;text-align:center;position:relative;overflow:hidden}
-.hero:before,.hero:after{content:"♡";position:absolute;color:#f4b6ca;opacity:.35;font-size:160px;transform:rotate(-18deg)}
-.hero:before{top:5%;left:4%}.hero:after{bottom:3%;right:5%;font-size:120px}
-.intro{position:relative;z-index:1;max-width:560px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:12px Arial,sans-serif;color:var(--deep)}
-h1{font-size:clamp(42px,8vw,76px);font-weight:normal;margin:14px 0 8px}
-.subtitle{font-size:18px;line-height:1.6;margin:0 auto 28px;max-width:430px}
-.envelope-wrap{margin:28px auto 18px;max-width:280px}
-.envelope{width:220px;height:145px;margin:auto;position:relative;background:#f5b3c9;border-radius:8px;box-shadow:0 14px 30px #c76c8b33;display:grid;place-items:center;border:0}
-.envelope:before{content:"";position:absolute;inset:0;background:#f9c7d7;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px 8px 0 0;transform-origin:top;transition:transform .6s;z-index:2}
-.envelope:after{content:"";position:absolute;inset:0;background:#ee9fba;clip-path:polygon(0 100%,0 0,50% 55%,100% 0,100% 100%);border-radius:0 0 8px 8px}
-.seal{z-index:3;background:#fff5f8;color:var(--deep);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px #9b4c6b33}
-.envelope.open:before{transform:rotateX(180deg)}
-.open-label{font:13px Arial,sans-serif;letter-spacing:.12em;color:var(--deep);margin-top:14px}
-.primary{border:0;background:var(--deep);color:white;border-radius:30px;padding:13px 25px;box-shadow:0 8px 20px #b94d7833}
-.primary:hover{transform:translateY(-2px)}
-.hidden{display:none!important}
-nav{position:sticky;top:0;background:#fff8f4eF;backdrop-filter:blur(10px);z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px}
-nav button{border:1px solid #f1c4d2;background:#fff;border-radius:22px;padding:9px 14px;color:var(--deep);font:13px Arial,sans-serif}
-section{max-width:850px;margin:0 auto;padding:70px 22px;text-align:center}
-h2{font-size:clamp(30px,5vw,44px);font-weight:normal;margin:0 0 12px}
-.lead{line-height:1.7;color:#8a5b6e}
-.card{background:#ffffffc9;border:1px solid #f7d5e0;border-radius:22px;padding:25px;margin:20px auto;box-shadow:0 12px 35px #b94d780d;max-width:620px}
-.timeline{display:grid;gap:13px;text-align:left}
-.memory{padding:15px 18px;border-left:3px solid var(--pink);background:#fff8fa;border-radius:0 12px 12px 0}
-.memory strong{display:block;color:var(--deep);margin-bottom:5px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.gallery img{width:100%;height:230px;object-fit:cover;border-radius:16px;border:3px solid white;box-shadow:0 6px 20px #b94d7820;cursor:pointer;transition:transform .25s}
-.gallery img:hover{transform:translateY(-4px) scale(1.015)}
-.lightbox{position:fixed;inset:0;background:#321522eF;z-index:20;display:grid;place-items:center;padding:20px}
-.lightbox img{max-width:95vw;max-height:85vh;border-radius:14px}
-.lightbox button{position:absolute;top:18px;right:20px;border:0;background:white;border-radius:50%;width:42px;height:42px;font-size:24px;color:var(--deep)}
-@media(max-width:520px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img{height:180px}}
-.letter{font-size:18px;line-height:1.9;white-space:pre-line}
-.song-box{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap}
-.song-note{font-size:40px}
-footer{text-align:center;padding:35px 15px;color:#a76b82}
-.sparkle{color:#d77b9d}
-@media(max-width:520px){nav{gap:5px}nav button{padding:8px 10px;font-size:12px}.card{padding:20px}}
-</style>
-</head>
-<body>
-<header class="hero" id="home">
-  <div class="intro">
-    <div class="eyebrow">A little world made just for you</div>
-    <h1>Mahmoud <span class="sparkle">&</span> Hadeer</h1>
-    <p class="subtitle">Some feelings deserve a place of their own. I made this little corner of the internet just for you.</p>
-    <div class="envelope-wrap">
-      <button class="envelope" id="envelope" aria-label="Open your letter"><span class="seal">♥</span></button>
-      <div class="open-label">TO MY FUTURE WIFE</div>
-    </div>
-    <button class="primary" id="openBtn">Open your surprise 💌</button>
-  </div>
-</header>
-<main id="main" class="hidden">
-<nav>
-  <button onclick="go('story')">Our Story</button>
-  <button onclick="go('memories')">Memories</button>
-  <button onclick="go('letter')">A Letter</button>
-  <button onclick="go('song')">Our Song</button>
-  <button onclick="go('forever')">Forever</button>
-</nav>
-<section id="story">
-  <h2>Our Story ✨</h2>
-  <p class="lead">Every little moment brought us here. Add your favourite dates below.</p>
-  <div class="card timeline">
-    <div class="memory"><strong>Our first meeting</strong><span>Add your date and a few words about this day.</span></div>
-    <div class="memory"><strong>Our first date</strong><span>Add the memory you never want to forget.</span></div>
-    <div class="memory"><strong>A day to remember</strong><span>Add another special moment here.</span></div>
-    <div class="memory"><strong>15 October 2026 — Our engagement 💍</strong><span>The beginning of a beautiful new chapter.</span></div>
-  </div>
-</section>
-<section id="memories">
-  <h2>Our Memories 📸</h2>
-  <p class="lead">A few moments, a million feelings.</p>
-  <div class="card gallery">
-    <img src="photo1.jpg" alt="Our memory 1" onclick="showPhoto(this.src)">
-    <img src="photo2.jpg" alt="Our memory 2" onclick="showPhoto(this.src)">
-    <img src="photo3.jpg" alt="Our memory 3" onclick="showPhoto(this.src)">
-    <img src="photo4.jpg" alt="Our memory 4" onclick="showPhoto(this.src)">
-    <img src="photo5.jpg" alt="Our memory 5" onclick="showPhoto(this.src)">
-    <img src="engagement.jpg" alt="Our engagement" onclick="showPhoto(this.src)">
-  </div>
-</section>
-<section id="letter">
-  <h2>A Letter For You 💌</h2>
-  <div class="card"><p class="letter">My Hadeer,
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;color:#593047;background:#fff8fb}button{cursor:pointer;font:inherit}
+.hidden{display:none!important}#gate{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:linear-gradient(135deg,#ffe3ef,#fff)}
+.card{background:#fff;padding:30px;border-radius:25px;text-align:center;box-shadow:0 12px 40px #a8326522;width:min(420px,90%)}.env{font-size:60px}
+input[type=password]{padding:14px;border:1px solid #e8a8c2;border-radius:12px;text-align:center;font-size:22px;letter-spacing:8px;width:100%}
+button{border:0;border-radius:25px;background:#d94e86;color:white;padding:12px 25px;margin-top:12px}
+header{text-align:center;padding:65px 15px 75px;background:linear-gradient(135deg,#ffe4ef,#fff,#fbd9e8);position:relative;overflow:hidden}
+.year{font: bold clamp(90px,22vw,180px) Georgia;color:#e85d91;text-shadow:0 8px #f7c6d9;margin:10px}
+h1,h2{color:#a83265}header h2{font: bold clamp(28px,6vw,46px) Georgia}header p{font-size:18px;line-height:1.8}
+section{width:min(950px,92%);margin:55px auto}.title{text-align:center;color:#a83265;font: bold 32px Georgia}.sub{text-align:center;color:#987184;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.box{background:white;border:1px solid #f4d5e1;border-radius:22px;padding:25px;text-align:center;box-shadow:0 8px 28px #a8326510}
+.days{font:bold 65px Georgia;color:#e85d91}.forever{font-weight:bold;color:#a83265;line-height:1.9}
+.timeline{border-right:2px solid #efb8ce;padding-right:22px;max-width:650px;margin:auto}.event{background:#fff;border:1px solid #f4d5e1;border-radius:15px;padding:18px;margin:15px 0;line-height:1.8}.event b{display:block;color:#a83265}
+.letter{white-space:pre-line;line-height:2.15;font-size:17px;background:white;border:1px solid #f4d5e1;border-radius:22px;padding:clamp(20px,5vw,42px);box-shadow:0 8px 28px #a8326510}.sign{text-align:center;color:#a83265;font-weight:bold;font-size:20px;margin-top:18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.gallery img{width:100%;height:260px;object-fit:cover;border-radius:16px;cursor:pointer}
+.song{text-align:center;background:white;border-radius:20px;padding:25px;border:1px solid #f4d5e1}audio{width:min(100%,450px)}
+footer{text-align:center;padding:30px;color:#a36c84}
+#lightbox{position:fixed;inset:0;background:#170914ed;z-index:12;display:grid;place-items:center}#lightbox img{max-width:94%;max-height:85%}#lightbox button{position:absolute;top:12px;left:15px}
+.heart{position:fixed;bottom:-30px;color:#e98bb0;z-index:5;animation:rise 7s linear forwards;pointer-events:none}
+.burst{position:fixed;width:5px;height:5px;border-radius:50%;z-index:5;pointer-events:none;animation:pop 1.3s forwards}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}@keyframes pop{to{transform:scale(18);opacity:0}}@keyframes glow{50%{filter:drop-shadow(0 0 18px #f3a9c7)}}
+.year{animation:glow 3s infinite}
+</style></head><body>
+<div id="gate"><div class="card"><div class="env">💌</div><p style="letter-spacing:3px;color:#a83265">A LITTLE SURPRISE FOR YOU</p><h1>To My Future Wife</h1><p>فيه حكاية حلوة مستنياكي جوا… بس الأول اكتبي الرقم السري ❤️</p><form id="unlock"><input id="pw" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><button>افتحي المفاجأة ❤️</button></form><p id="err" style="color:#c3295e"></p></div></div>
+<main id="site" class="hidden">
+<header><div style="color:#a83265;letter-spacing:3px">A NEW YEAR, A FOREVER LOVE</div><div class="year">2027</div><h2>Mahmoud & Hadeer</h2><p>سنة جديدة… ونفسي كل سنيني الجاية تبدأ وتنتهي وإنتِ معايا ❤️</p><a href="#forever"><button>ابدئي حكايتنا</button></a></header>
+<section id="forever"><h2 class="title">Our Forever ❤️</h2><p class="sub">كل يوم في حكايتنا هو ذكرى جديدة تستاهل نحتفظ بيها.</p><div class="grid">
+<div class="box"><div style="font-size:34px">💌</div><h3>من أول كلام بينا</h3><div class="days" id="talkDays">—</div><div>يوم من الحكاية</div><p class="forever">من أول كلمة بينا، لحد آخر يوم في عمرنا…<br>لنهاية العمر سوا ❤️</p></div>
+<div class="box"><div style="font-size:34px">💍</div><h3>من يوم خطوبتنا</h3><div class="days" id="engDays">—</div><div>يوم من خطوتنا الحلوة</div><p class="forever">ومن هنا ابتدت خطوة جديدة في طريقنا…<br>وعقبال العمر كله جنب بعض ❤️</p></div></div></section>
+<section><h2 class="title">Our Special Dates 📅</h2><p class="sub">تاريخين غيّروا شكل الحكاية وخلّوا لكل يوم معنى.</p><div class="timeline"><div class="event"><b>💌 15 July 2024 — Our First Talk</b>أول خيط في حكايتنا… ومنه بدأت أجمل التفاصيل.</div><div class="event"><b>💍 15 October 2026 — Our Engagement</b>خطوة جديدة وحلم أكبر بنبنيه سوا.</div></div></section>
+<section><h2 class="title">A Letter For You 💗</h2><p class="sub">كلام من قلبي ليكي…</p><article class="letter">حبيبتي هدير،
 
-This little website is only a small way to remind you how special you are to me. I'll add my own words here — the things I want you to keep close to your heart.
+عارفة؟ ساعات بقعد أفكر إزاي ممكن شخص واحد يدخل حياتك ويغير فيها حاجات كتير أوي، وإزاي ممكن حد يظهر في وقت أنت نفسك مش عارف أنت رايح فين ولا عارف حتى أنت محتاج إيه، وفجأة تلاقيه بقى أجمل حاجة حصلتلك.
 
-With all my love,
-Mahmoud ❤️</p></div>
-</section>
-<section id="song">
-  <h2>Our Special Song 🎵</h2>
-  <p class="lead">A song that will always remind me of you.</p>
-  <div class="card song-box"><span class="song-note">♫</span><div><strong>Our song</strong><p class="lead">Add your song file or a supported music link.</p><audio id="audio" controls class="hidden"></audio><p><button class="primary" onclick="document.getElementById('songFile').click()">Choose song file</button><input id="songFile" type="file" accept="audio/*" class="hidden"></p></div></div>
-</section>
-<section id="forever">
-  <h2>Forever & Always ❤️</h2>
-  <div class="card"><p class="letter">Today, tomorrow, and every chapter still waiting for us — I choose you.</p><p class="sparkle">Mahmoud & Hadeer · 15.10.2026</p></div>
-</section>
-<footer>Made with love, just for Hadeer ♡</footer>
-</main>
-<div id="lightbox" class="lightbox hidden" onclick="hidePhoto()"><button aria-label="Close" onclick="hidePhoto()">×</button><img id="largePhoto" alt="Our memory"></div>
+أنتِ جيتي في وقت كنت تايه فيه، وقت مكنتش عارف فيه الدنيا هتاخدني لفين، لكن وجودك فرق معايا أكتر ما تتخيلي. بقيتي الشخص اللي بحب أحكيله كل حاجة، واللي وجوده بيهون عليا أي يوم صعب، واللي مجرد كلامه قادر يغير مود يوم كامل.
+
+من أول يوم اتكلمنا فيه لحد النهارده، إحنا عشنا حاجات كتير. ضحكنا، فرحنا، زعلنا، اختلفنا، وعدينا بمواقف مكنتش سهلة علينا، وكان في أيام الدنيا فيها مكنتش أبسط حاجة، لكن وسط كل ده كنتِ موجودة، ووقفتي جنبي، واستحملتي معايا حاجات كتير.
+
+وعايزك تعرفي إن عمري ما هنسى وقفتك جنبي، ولا أي مرة حاولتي فيها تطمني أو تخففي عني، ولا أي موقف حسيت فيه إن ليا ضهر وسند. يمكن مش بعرف أعبّر كل مرة عن اللي جوايا، ويمكن ساعات بقصر من غير ما أقصد، لكن صدقيني أنا مقدّر كل حاجة عملتيها عشاني.
+
+يوم خطوبتنا مكنش مجرد يوم حلو في حياتنا، ده كان خطوة جديدة في حكاية نفسي تفضل مكملة طول العمر. كان يوم حسيت فيه إننا بنقرب أكتر من حلم بنبنيه سوا.
+
+أنا مش بوعدك إن حياتنا هتكون كلها أيام حلوة، لأن الحياة مش دايماً سهلة، لكن بوعدك إني هفضل أحاول عشان نعدي أي حاجة سوا. أوعدك أكون سندك زي ما كنتِ سند ليا، وأسمعك حتى لو مش عارف أرد، وأحتويكي وقت زعلك، وأفرح لفرحتك كأنها فرحتي، وأفضل أختارك كل يوم من جديد.
+
+بوعدك إني مخلّيش الأيام والمسؤوليات تسرق مننا حلاوة علاقتنا، وإن مهما كبرنا وانشغلنا، أفضل فاكر إنك مش بس حبيبتي، أنتِ صاحبتي وأهلي وبيتي وأماني.
+
+لسه قدامنا حاجات كتير أوي نفسنا نعيشها، وأماكن نزورها، وأحلام نحققها، وضحكات ومواقف وذكريات هنحكيها بعد سنين ونضحك عليها. لسه قدامنا بيتنا اللي هنملاه حب، وتفاصيل أيامنا اللي نفسي أعيش كل واحدة فيها معاكي.
+
+ونفسي لما نكبر ونفتكر بداية حكايتنا، نبتسم ونقول إن كل التعب والصبر والمواقف اللي عدينا بيها كانت تستاهل، وإننا قدرنا نفضل متمسكين ببعض.
+
+يا هدير، أنا مش عارف المستقبل مخبيلنا إيه، لكن كل اللي أعرفه إني نفسي أشوفك فيه في كل تفاصيله. في أيامنا الحلوة والصعبة، في نجاحنا وتعبنا، في بداياتنا ونهايات كل مرحلة، وفي كل سنة جديدة نبدأها وإحنا جنب بعض.
+
+شكراً إنك جيتي حياتي، وشكراً إنك فضلتي فيها، وشكراً على كل مرة كنتِ فيها سبب إني أحس إن الدنيا لسه فيها حاجات حلوة.
+
+بحبك، ومهما حاولت أكتب مش هعرف أوصفلك مكانتك عندي.
+
+كل سنة وإنتِ حبيبتي، وكل سنة وإحنا أقرب لبعض، وإن شاء الله كل السنين اللي جاية نعيشها سوا.
+<div class="sign">لنهاية العمر سوا يا أجمل حاجة حصلتلي. ❤️<br>بحبك يا هدير.</div></article></section>
+<section><h2 class="title">Our Memories 📸</h2><p class="sub">كل صورة وراها حكاية… اضغطي على أي صورة عشان تشوفيها أكبر.</p><div class="gallery">
+<img src="photo1.jpg" alt="Our memory 1"><img src="photo2.jpg" alt="Our memory 2"><img src="photo3.jpg" alt="Our memory 3"><img src="photo4.jpg" alt="Our memory 4"><img src="photo5.jpg" alt="Our memory 5"><img src="engagement.jpg" alt="Our engagement"></div></section>
+<section><h2 class="title">Our Song 🎶</h2><p class="sub">اختاري ملف الأغنية من جهازك لتشغيله على جهازك.</p><div class="song">🎧<input type="file" id="songFile" accept="audio/*"><audio id="player" controls class="hidden"></audio><p class="sub">ملحوظة: اختيار الأغنية هنا يشغّلها على جهازك فقط. عشان هدير تسمع نفس الأغنية من رابط الموقع، لازم نرفع ملف الصوت للمستودع أو نستخدم رابط تشغيل مشترك.</p></div></section>
+<footer>Made with love, for my Hadeer. ❤️<br>Forever starts with us.</footer></main>
+<div id="lightbox" class="hidden"><button id="close">×</button><img id="large"></div>
 <script>
-const main=document.getElementById('main'), envelope=document.getElementById('envelope');
-function openSite(){envelope.classList.add('open');setTimeout(()=>{main.classList.remove('hidden');document.getElementById('story').scrollIntoView({behavior:'smooth'});},350)}
-document.getElementById('openBtn').addEventListener('click',openSite);
-envelope.addEventListener('click',openSite);
-function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function showPhoto(src){document.getElementById('largePhoto').src=src;document.getElementById('lightbox').classList.remove('hidden');}
-function hidePhoto(){document.getElementById('lightbox').classList.add('hidden');}
-document.getElementById('songFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){const a=document.getElementById('audio');a.src=URL.createObjectURL(f);a.classList.remove('hidden');a.play().catch(()=>{});}});
-</script>
-</body>
-</html>
+document.getElementById('unlock').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('pw').value==='1510'){document.getElementById('gate').classList.add('hidden');document.getElementById('site').classList.remove('hidden');effects()}else document.getElementById('err').textContent='الباسورد مش صحيح، حاولي تاني ❤️'});
+function count(s){let d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());return Math.max(0,Math.floor((t-new Date(s+'T00:00:00'))/86400000))}
+function update(){document.getElementById('talkDays').textContent=count('2024-07-15').toLocaleString('en-US');document.getElementById('engDays').textContent=count('2026-10-15').toLocaleString('en-US')}update();setInterval(update,3600000);
+document.querySelectorAll('.gallery img').forEach(i=>{i.onclick=()=>{if(i.naturalWidth){document.getElementById('large').src=i.src;document.getElementById('lightbox').classList.remove('hidden')}};i.onerror=()=>i.style.display='none'});
+function closeBox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('close').onclick=closeBox;document.getElementById('lightbox').onclick=e=>{if(e.target.id==='lightbox')closeBox()};
+let u;document.getElementById('songFile').onchange=function(){let f=this.files[0];if(!f)return;if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(f);let a=document.getElementById('player');a.src=u;a.classList.remove('hidden');a.play().catch(()=>{})};
+function effects(){setInterval(()=>{let x=8+Math.random()*84,y=10+Math.random()*55;for(let n=0;n<8;n++){let p=document.createElement('i');p.className='burst';p.style.left=x+'vw';p.style.top=y+'vh';p.style.background=['#f3a5c2','#f7d58a','#dca5ed','#fff'][n%4];p.style.boxShadow='0 0 10px 2px '+p.style.background;document.body.append(p);setTimeout(()=>p.remove(),1400)}},2500);setInterval(()=>{let h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'♡':'♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*17+'px';document.body.append(h);setTimeout(()=>h.remove(),7100)},1600)}
+</script></body></html>
