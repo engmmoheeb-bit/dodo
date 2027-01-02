@@ -61,9 +61,8 @@ footer{text-align:center;padding:30px;color:#a36c84}
 
 كل سنة وإنتِ حبيبتي، وكل سنة وإحنا أقرب لبعض، وإن شاء الله كل السنين اللي جاية نعيشها سوا.
 <div class="sign">لنهاية العمر سوا يا أجمل حاجة حصلتلي. ❤️<br>بحبك يا هدير.</div></article></section>
-<section><h2 class="title">Our Memories 📸</h2><p class="sub">كل صورة وراها حكاية… اضغطي على أي صورة عشان تشوفيها أكبر.</p><div class="gallery">
+<section><h2 class="title">Our Memories 📸</h2><p class="sub">كل صورة وراها حكاية.</p><div class="gallery">
 <img src="photo1.jpg" alt="Our memory 1"><img src="photo2.jpg" alt="Our memory 2"><img src="photo3.jpg" alt="Our memory 3"><img src="photo4.jpg" alt="Our memory 4"><img src="photo5.jpg" alt="Our memory 5"><img src="engagement.jpg" alt="Our engagement"></div></section>
-<section><h2 class="title">Our Song 🎶</h2><p class="sub">اختاري ملف الأغنية من جهازك لتشغيله على جهازك.</p><div class="song">🎧<input type="file" id="songFile" accept="audio/*"><audio id="player" controls class="hidden"></audio><p class="sub">ملحوظة: اختيار الأغنية هنا يشغّلها على جهازك فقط. عشان هدير تسمع نفس الأغنية من رابط الموقع، لازم نرفع ملف الصوت للمستودع أو نستخدم رابط تشغيل مشترك.</p></div></section>
 <footer>Made with love, for my Hadeer. ❤️<br>Forever starts with us.</footer></main>
 <div id="lightbox" class="hidden"><button id="close">×</button><img id="large"></div>
 <script>
@@ -74,19 +73,30 @@ document.querySelectorAll('.gallery img').forEach(i=>{i.onclick=()=>{if(i.natura
 function closeBox(){document.getElementById('lightbox').classList.add('hidden')}document.getElementById('close').onclick=closeBox;document.getElementById('lightbox').onclick=e=>{if(e.target.id==='lightbox')closeBox()};
 let u;document.getElementById('songFile').onchange=function(){let f=this.files[0];if(!f)return;if(u)URL.revokeObjectURL(u);u=URL.createObjectURL(f);let a=document.getElementById('player');a.src=u;a.classList.remove('hidden');a.play().catch(()=>{})};
 function effects(){setInterval(()=>{let x=8+Math.random()*84,y=10+Math.random()*55;for(let n=0;n<8;n++){let p=document.createElement('i');p.className='burst';p.style.left=x+'vw';p.style.top=y+'vh';p.style.background=['#f3a5c2','#f7d58a','#dca5ed','#fff'][n%4];p.style.boxShadow='0 0 10px 2px '+p.style.background;document.body.append(p);setTimeout(()=>p.remove(),1400)}},2500);setInterval(()=>{let h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'♡':'♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*17+'px';document.body.append(h);setTimeout(()=>h.remove(),7100)},1600)}
-</script>
-  \<div style="text-align\:center; margin:30px auto; padding:25px 20px; max-width:600px; background\:linear-gradient(135deg,#fff0f5,#ffe4ec); border-radius:22px; box-shadow:0 5px 20px rgba(214,51,132,0.12);">
+</script><div style="text-align:center; margin:30px auto; padding:25px 20px; max-width:600px; background:linear-gradient(135deg,#fff0f5,#ffe4ec); border-radius:22px; box-shadow:0 5px 20px rgba(214,51,132,0.12);">
 
-&#x20; \<h2 style="color:#d63384; font-size:26px;">
-&#x20;   ❤️ كلام بيفكرني بيكي ❤️
-&#x20; \</h2>
+  <h2 style="color:#d63384; font-size:26px;">
+    ❤️ كلام بيفكرني بيكي ❤️
+  </h2>
 
-&#x20; \<p style="color:#8b4568; font-size:16px; line-height:1.8;">     مش كل الكلام بيتقال.. في كلام بيحكي اللي جوانا، وده من الكلام اللي كل ما أسمعه بفتكرك.   \</p>
+  <p style="color:#8b4568; font-size:16px; line-height:1.8;">
+    مش كل الكلام بيتقال.. في كلام بيحكي اللي جوانا، وده من الكلام اللي كل ما أسمعه بفتكرك.
+  </p>
 
-&#x20; \<iframe     width="100%"     height="250"     src="[https://www.youtube.com/embed/m38_8untYg0](https://www.youtube.com/embed/m38_8untYg0)"     title="كلام بيفكرني بيكي"     frameborder="0"     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"     allowfullscreen     style="border-radius:15px;">   \</iframe>
+  <iframe
+    width="100%"
+    height="250"
+    src="https://www.youtube.com/embed/m38_8untYg0?si=GlwzBL8ojZoDxFVp"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+    style="border-radius:15px;">
+  </iframe>
 
-&#x20; \<p style="color:#d63384; margin-top:15px; font-size:15px;">     ليكي إنتِ.. يا أجمل حكاية في حياتي ❤️   \</p>
+  <p style="color:#d63384; margin-top:15px; font-size:15px;">
+    ليكي إنتِ.. يا أجمل حكاية في حياتي ❤️
+  </p>
 
-\</div>
-
-</body></html>
+</div></body></html>
